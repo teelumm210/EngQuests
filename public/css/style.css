@@ -2490,3 +2490,95 @@ html.icons-fallback .material-symbols-rounded {
   .level-badge { padding: 3px 9px; font-size: 11.5px; }
   #btn-open-notebook .tool-text { display: inline; }
 }
+
+
+/* ============================================
+   Bìa chào (hiện khi vừa vào web)
+   Dùng bảng màu xanh hiện có + đồi xanh lá, không thêm thư viện
+   ============================================ */
+.eq-cover {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 14%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 78% 9%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 38% 24%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 90% 30%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 22% 40%, #fff 99%, transparent),
+    linear-gradient(180deg, #0b1d4a 0%, #1d4ed8 45%, #38bdf8 100%);
+  opacity: 1;
+  transition: opacity .45s ease, transform .45s ease;
+}
+.eq-cover[hidden] { display: none; }
+.eq-cover.is-closing { opacity: 0; transform: scale(1.03); pointer-events: none; }
+html.eq-cover-seen .eq-cover { display: none; }
+html.eq-cover-open, html.eq-cover-open body { overflow: hidden; }
+
+.eq-cover-scene {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  overflow: visible; /* đồi kéo dài ra hai bên trên màn hình rộng */
+  pointer-events: none;
+}
+.eq-cover-inner {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 420px;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 14px; text-align: center;
+}
+.eq-cover-brand { display: flex; align-items: center; gap: 10px; }
+.eq-cover-logo {
+  width: 36px; height: 36px; border-radius: 12px;
+  display: grid; place-items: center;
+  font-weight: 800; font-size: 20px; color: #fff;
+  background: linear-gradient(180deg, #3b82f6, #2563eb);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .35);
+}
+.eq-cover-brand-name { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+
+.eq-cover-mascot {
+  width: min(52vw, 220px); height: auto;
+  filter: drop-shadow(0 10px 18px rgba(8, 20, 60, .35));
+  animation: eq-cover-float 3.2s ease-in-out infinite;
+}
+.eq-cover-title {
+  font-size: clamp(28px, 8vw, 40px);
+  font-weight: 800; letter-spacing: -0.03em; line-height: 1.15;
+  text-shadow: 0 2px 12px rgba(8, 20, 60, .45);
+}
+.eq-cover-title span { display: block; color: #fcd34d; }
+.eq-cover-sub {
+  font-size: clamp(14px, 3.8vw, 16px); font-weight: 600;
+  color: rgba(255, 255, 255, .92);
+  text-shadow: 0 1px 8px rgba(8, 20, 60, .5);
+}
+.eq-cover-btn {
+  margin-top: 8px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 34px;
+  border: 0; border-radius: 999px; cursor: pointer;
+  font: 800 17px var(--font);
+  color: #3b2300;
+  background: var(--gradient-warm, linear-gradient(135deg, #f5a524, #e08a0b));
+  box-shadow: 0 6px 0 #b45309, 0 12px 24px rgba(8, 20, 60, .4);
+  transition: transform .12s ease, box-shadow .12s ease;
+  -webkit-tap-highlight-color: transparent;
+  animation: eq-cover-pulse 2.4s ease-in-out infinite;
+}
+.eq-cover-btn:hover { transform: translateY(-1px); }
+.eq-cover-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b45309, 0 6px 12px rgba(8, 20, 60, .4); }
+.eq-cover-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+@keyframes eq-cover-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes eq-cover-pulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.08); } }
+
+@media (max-height: 560px) {
+  .eq-cover-inner { gap: 8px; }
+  .eq-cover-mascot { width: 110px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eq-cover, .eq-cover-btn { transition: none; }
+  .eq-cover-mascot, .eq-cover-btn { animation: none; }
+}

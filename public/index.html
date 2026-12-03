@@ -19,6 +19,14 @@
       } catch (e) {}
     })();
   </script>
+  <script>
+    // Bìa chào: nếu đã xem trong phiên này thì ẩn ngay từ đầu để không bị nháy
+    (function () {
+      var h = document.documentElement, seen = false;
+      try { seen = !!sessionStorage.getItem("eq_cover_seen"); } catch (e) {}
+      h.classList.add(seen ? "eq-cover-seen" : "eq-cover-open");
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -27,6 +35,63 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%232563eb'/></svg>">
 </head>
 <body>
+  <!-- ============ Bìa chào (hiện khi vừa vào web) ============ -->
+  <div class="eq-cover" id="eq-cover" role="dialog" aria-modal="true" aria-labelledby="eq-cover-title">
+    <svg class="eq-cover-scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+      <g fill="#fff" opacity=".16">
+        <ellipse cx="70" cy="190" rx="60" ry="16"/><ellipse cx="105" cy="178" rx="34" ry="14"/>
+        <ellipse cx="330" cy="120" rx="55" ry="14"/><ellipse cx="300" cy="110" rx="30" ry="12"/>
+      </g>
+      <g fill="#1e3a8a" opacity=".55">
+        <rect x="262" y="520" width="90" height="110"/>
+        <rect x="248" y="486" width="26" height="144"/><polygon points="244,488 261,452 278,488"/>
+        <rect x="340" y="500" width="26" height="130"/><polygon points="336,502 353,466 370,502"/>
+        <rect x="292" y="470" width="30" height="60"/><polygon points="288,472 307,430 326,472"/>
+      </g>
+      <path d="M-1200 620 H0 Q110 560 220 612 T400 590 H1600 V1400 H-1200Z" fill="#22c55e"/>
+      <path d="M-1200 690 H0 Q130 640 250 684 T400 670 H1600 V1400 H-1200Z" fill="#16a34a"/>
+      <path d="M-1200 760 H0 Q120 720 240 752 T400 744 H1600 V1400 H-1200Z" fill="#15803d"/>
+    </svg>
+
+    <div class="eq-cover-inner">
+      <div class="eq-cover-brand" aria-hidden="true">
+        <span class="eq-cover-logo">E</span>
+        <span class="eq-cover-brand-name">EngQuests</span>
+      </div>
+
+      <svg class="eq-cover-mascot" viewBox="0 0 200 220" aria-hidden="true" focusable="false">
+        <ellipse cx="100" cy="212" rx="44" ry="6" fill="#0b1630" opacity=".25"/>
+        <rect x="62" y="118" width="76" height="82" rx="30" fill="#f8fbff"/>
+        <rect x="86" y="140" width="28" height="22" rx="8" fill="#3b82f6"/>
+        <circle cx="100" cy="151" r="4" fill="#bfe0ff"/>
+        <ellipse cx="62" cy="152" rx="11" ry="22" transform="rotate(14 62 152)" fill="#f8fbff" stroke="#c7d7f5" stroke-width="2"/>
+        <ellipse cx="140" cy="146" rx="11" ry="22" transform="rotate(-28 140 146)" fill="#f8fbff" stroke="#c7d7f5" stroke-width="2"/>
+        <circle cx="156" cy="122" r="13" fill="#f8fbff" stroke="#c7d7f5" stroke-width="2"/>
+        <rect x="152" y="98" width="9" height="22" rx="4.5" fill="#f8fbff" stroke="#c7d7f5" stroke-width="2"/>
+        <path d="M46 76 Q100 22 154 76" stroke="#2563eb" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <ellipse cx="100" cy="84" rx="52" ry="46" fill="#f8fbff" stroke="#c7d7f5" stroke-width="2"/>
+        <rect x="38" y="72" width="17" height="32" rx="8.5" fill="#2563eb"/>
+        <rect x="145" y="72" width="17" height="32" rx="8.5" fill="#2563eb"/>
+        <rect x="56" y="60" width="88" height="54" rx="26" fill="#0b1630"/>
+        <g fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round">
+          <path d="M73 86 Q80 76 87 86"/><path d="M113 86 Q120 76 127 86"/><path d="M91 98 Q100 107 109 98"/>
+        </g>
+        <path d="M70 42 L70 54 Q100 66 130 54 L130 42 Q100 52 70 42Z" fill="#14264d"/>
+        <polygon points="100,14 158,34 100,54 42,34" fill="#0f1d3d" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M150 36 L150 62" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="150" cy="64" r="4.5" fill="#fbbf24"/>
+      </svg>
+
+      <h2 class="eq-cover-title" id="eq-cover-title">Chào mừng đến với <span>EngQuests!</span></h2>
+      <p class="eq-cover-sub">Học tiếng Anh · Chơi game · Luyện phát âm</p>
+
+      <button type="button" class="eq-cover-btn" id="eq-cover-start">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z" fill="currentColor"/></svg>
+        <span>Bắt đầu học</span>
+      </button>
+    </div>
+  </div>
+
   <div id="app">
 
     <!-- ============ Header ============ -->
@@ -732,6 +797,32 @@
 
   <div id="toast-container" role="status" aria-live="polite"></div>
 
+  <script>
+    // Đóng bìa chào: nằm riêng ở đây để dù app.js có lỗi thì bìa vẫn không chặn trang
+    (function () {
+      var cover = document.getElementById("eq-cover");
+      var btn = document.getElementById("eq-cover-start");
+      var app = document.getElementById("app");
+      if (!cover || !btn) return;
+      var isOpen = document.documentElement.classList.contains("eq-cover-open");
+      if (!isOpen) { cover.hidden = true; return; }
+      if (app) app.inert = true; // chặn bấm/tab vào trang phía sau khi bìa đang mở
+      function close() {
+        if (cover.classList.contains("is-closing")) return;
+        try { sessionStorage.setItem("eq_cover_seen", "1"); } catch (e) {}
+        cover.classList.add("is-closing");
+        if (app) app.inert = false;
+        document.documentElement.classList.remove("eq-cover-open");
+        document.documentElement.classList.add("eq-cover-seen");
+        setTimeout(function () { cover.hidden = true; }, 450);
+      }
+      btn.addEventListener("click", close);
+      document.addEventListener("keydown", function (e) {
+        if (!cover.hidden && e.key === "Escape") close();
+      });
+      try { btn.focus({ preventScroll: true }); } catch (e) {}
+    })();
+  </script>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
