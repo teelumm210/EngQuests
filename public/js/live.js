@@ -1,5 +1,3 @@
-// ============================================================
-// EngQuests - Realtime Gemini Live Client (WebSockets)
 // Kết nối bằng token tạm lấy từ /api/live-token (API key thật nằm trên server)
 // Hỗ trợ Realtime Tools / Function Calling để lưu từ & chấm điểm
 // ============================================================
